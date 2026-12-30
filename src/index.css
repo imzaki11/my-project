@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}body { background: #fff; color: #09090b; }
+.dark body { background: #09090b; color: #fff; }
+
+/* LIGHT MODE: Hero (oo ay ku jiraan Dashboard iyo Tools) iyo Testimonials */
+html:not(.dark) :is(section:has(h1), section:has(.marquee)) {
+  --color-white: #09090b;
+  --color-black: #ffffff;
+  --color-zinc-100: #18181b;
+  --color-zinc-200: #27272a;
+  --color-zinc-300: #3f3f46;
+  --color-zinc-400: #52525b;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #a1a1aa;
+  --color-zinc-800: #e4e4e7;
+  --color-zinc-900: #f4f4f5;
+  background-color: #fff;
+  color: #09090b;
+}
+
+html:not(.dark) [class*="bg-[#09090B]"] { background-color: #fff; }
+
+/* Mugdiga dashboard-ka saaran iyo icon-ka profile-ka */
+html:not(.dark) [class*="via-[#09090B]"] { display: none; }
+html:not(.dark) svg[aria-label="Profile"] { background: #e4e4e7; }
+/* Light mode: qoraalka cawlka ah madoobee */
+html:not(.dark) body {
+  --color-zinc-200: #18181b;
+  --color-zinc-300: #27272a;
+  --color-zinc-400: #3f3f46;
+  --color-zinc-500: #52525b;
+  --color-zinc-600: #52525b;
+}
+
+/* Cinwaanka gradient-ka ah */
+html:not(.dark) h1 {
+  background: none;
+  color: #09090b;
+}
